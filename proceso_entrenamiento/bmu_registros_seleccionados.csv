@@ -1,0 +1,11 @@
+record_index,bmu_row,bmu_col,age,job,marital,education,default,balance,housing,loan,campaign,pdays,previous,poutcome
+39989,0,0,51,management,single,tertiary,no,102127,no,no,1,-1,0,unknown
+12909,1,0,26,blue-collar,single,secondary,yes,-8019,no,yes,3,-1,0,unknown
+65,5,0,51,management,married,tertiary,no,6530,yes,no,1,-1,0,unknown
+292,2,1,24,student,single,secondary,no,423,yes,no,3,-1,0,unknown
+29158,3,9,83,retired,married,primary,no,425,no,no,1,-1,0,unknown
+76,1,9,44,blue-collar,married,secondary,no,582,no,yes,1,-1,0,unknown
+6,0,3,28,management,single,tertiary,no,447,yes,yes,1,-1,0,unknown
+2,6,2,33,entrepreneur,married,secondary,no,2,yes,yes,1,-1,0,unknown
+1364,7,0,41,unemployed,married,primary,yes,-581,yes,no,2,-1,0,unknown
+24080,9,6,56,technician,married,secondary,no,589,yes,no,1,147,2,success

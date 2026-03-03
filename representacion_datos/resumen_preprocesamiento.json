@@ -1,0 +1,296 @@
+{
+  "descripcion": "Resumen del preprocesamiento de datos para SOM - Bank Marketing UCI",
+  "semilla_aleatoria": 84498,
+  "dataset_original": {
+    "archivo": "bank-full.csv",
+    "filas": 45211,
+    "columnas": 17,
+    "variables_totales": [
+      "age",
+      "job",
+      "marital",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "contact",
+      "day",
+      "month",
+      "duration",
+      "campaign",
+      "pdays",
+      "previous",
+      "poutcome",
+      "y"
+    ]
+  },
+  "variables_seleccionadas": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "variables_excluidas": {
+    "lista": [
+      "contact",
+      "day",
+      "month",
+      "duration",
+      "y"
+    ],
+    "justificacion": "contact, day, month: aspectos operativos de la campaña, no del perfil del cliente. duration: solo se conoce post-llamada, sesga el análisis. y: variable objetivo supervisada, reservada para análisis post-hoc."
+  },
+  "codificacion": {
+    "ordinal": {
+      "education": {
+        "unknown": 0,
+        "primary": 1,
+        "secondary": 2,
+        "tertiary": 3
+      }
+    },
+    "one_hot": {
+      "job": [
+        "admin.",
+        "blue-collar",
+        "entrepreneur",
+        "housemaid",
+        "management",
+        "retired",
+        "self-employed",
+        "services",
+        "student",
+        "technician",
+        "unemployed",
+        "unknown"
+      ],
+      "marital": [
+        "divorced",
+        "married",
+        "single"
+      ],
+      "poutcome": [
+        "failure",
+        "other",
+        "success",
+        "unknown"
+      ]
+    },
+    "binario": {
+      "default": {
+        "no": 0,
+        "yes": 1
+      },
+      "housing": {
+        "no": 0,
+        "yes": 1
+      },
+      "loan": {
+        "no": 0,
+        "yes": 1
+      }
+    },
+    "tratamiento_especial": {
+      "pdays": {
+        "accion": "Valores -1 reemplazados por 0",
+        "nueva_variable": "was_contacted_before (1=contactado, 0=nunca)"
+      }
+    }
+  },
+  "normalizacion": {
+    "metodo": "MinMaxScaler [0, 1]",
+    "parametros_por_caracteristica": {
+      "age": {
+        "min_original": 18.0,
+        "max_original": 95.0,
+        "rango_original": 77.0
+      },
+      "education": {
+        "min_original": 0.0,
+        "max_original": 3.0,
+        "rango_original": 3.0
+      },
+      "default": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "balance": {
+        "min_original": -8019.0,
+        "max_original": 102127.0,
+        "rango_original": 110146.0
+      },
+      "housing": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "loan": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "campaign": {
+        "min_original": 1.0,
+        "max_original": 63.0,
+        "rango_original": 62.0
+      },
+      "pdays": {
+        "min_original": 0.0,
+        "max_original": 871.0,
+        "rango_original": 871.0
+      },
+      "previous": {
+        "min_original": 0.0,
+        "max_original": 275.0,
+        "rango_original": 275.0
+      },
+      "job_admin.": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_blue-collar": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_entrepreneur": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_housemaid": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_management": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_retired": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_self-employed": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_services": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_student": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_technician": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_unemployed": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "job_unknown": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "marital_divorced": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "marital_married": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "marital_single": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "poutcome_failure": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "poutcome_other": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "poutcome_success": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "poutcome_unknown": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      },
+      "was_contacted_before": {
+        "min_original": 0.0,
+        "max_original": 1.0,
+        "rango_original": 1.0
+      }
+    }
+  },
+  "resultado_final": {
+    "archivo_originales": "datos_entrada_originales.csv",
+    "archivo_preprocesados": "datos_preprocesados.csv",
+    "filas": 45211,
+    "columnas": 29,
+    "nombres_columnas": [
+      "age",
+      "education",
+      "default",
+      "balance",
+      "housing",
+      "loan",
+      "campaign",
+      "pdays",
+      "previous",
+      "job_admin.",
+      "job_blue-collar",
+      "job_entrepreneur",
+      "job_housemaid",
+      "job_management",
+      "job_retired",
+      "job_self-employed",
+      "job_services",
+      "job_student",
+      "job_technician",
+      "job_unemployed",
+      "job_unknown",
+      "marital_divorced",
+      "marital_married",
+      "marital_single",
+      "poutcome_failure",
+      "poutcome_other",
+      "poutcome_success",
+      "poutcome_unknown",
+      "was_contacted_before"
+    ]
+  }
+}
